@@ -13,15 +13,10 @@ function renderTasks(tasks) {
 const list = document.getElementById("task-list");
 list.innerHTML = tasks.map(renderTask).join('');
 }
-document.getElementById("task-form").addEventListener("submit", async (e) => {
-e.preventDefault();
-const title = document.getElementById("title").value;
-await fetch(`${API_URL}?action=add`, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ title })
-});
-document.getElementById("title").value = "";
-loadTasks();
-});
-loadTasks();
+document.getElementById("search").addEventListener("input", async (e) => {
+    const q = e.target.value;
+    const res = await fetch(`${API_URL}?action=search&q=${encodeURIComponent(q)}`);
+    const tasks = await res.json();
+    renderTasks(tasks);
+    });
+        
