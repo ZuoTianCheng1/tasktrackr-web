@@ -8,9 +8,9 @@ return json_decode(file_get_contents($dataFile), true);
 function saveTasks($dataFile, $tasks) {
 file_put_contents($dataFile, json_encode($tasks, JSON_PRETTY_PRINT));
 }
-function addTask(&$tasks, $title) {
+function addTask(&$tasks, $title, $duedate) {
 $newId = count($tasks) ? max(array_column($tasks, 'id')) + 1 : 1;
-$task = ["id" => $newId, "title" => $title, "status" => "open"];
+$task = ["id" => $newId, "title" => $title, "status" => "open", "duedate" => $duedate];
 $tasks[] = $task;
 return $task;
 }
